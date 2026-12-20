@@ -1,0 +1,21 @@
+#-------------------------------------------------------------------------------
+# list of paths that should be ignored by git (use git add -f <PATH> to force-include)
+#-------------------------------------------------------------------------------
+
+# exclude IDE projects files & dirs
+.DS_Store/
+*.DS_Store
+*.env
+*.envrc
+*.idea
+*.project
+*.pyc
+*.retry
+*.tmp
+skills/
+.venv/
+
+# temp/work files
+tmp/
+
+# eof

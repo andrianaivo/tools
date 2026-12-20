@@ -1,0 +1,30 @@
+#-------------------------------------------------------------------------------
+# list of paths that should be ignored by git (use git add -f <PATH> to force-include)
+#-------------------------------------------------------------------------------
+
+# exclude nested sub-repository git directories when hidden by repoctl.sh
+**/.git-hidden
+.repos.list
+.repos.skip
+
+# exclude IDE projects files & dirs
+.DS_Store/
+*.DS_Store
+*.env
+*.envrc
+*.idea
+*.project
+*.pyc
+*.retry
+*.tmp
+__pycache__/
+.idea/
+.vscode/
+.venv/
+skills/
+
+# temp/work files
+tmp/
+node_modules/
+
+# eof
