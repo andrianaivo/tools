@@ -1,0 +1,6 @@
+# Local development override (activated via COMPOSE_FILE in .env).
+# Keeps docker-compose.yml free of host port bindings for Coolify deployments.
+services:
+  ao3-epub:
+    ports:
+      - "${HOST_PORT:-19020}:8000"

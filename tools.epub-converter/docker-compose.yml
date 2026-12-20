@@ -1,0 +1,28 @@
+services:
+  ao3-epub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      - SERVICE_FQDN_AO3_EPUB_8000
+      - ARCHIVE_DIR=${ARCHIVE_DIR:-/app/archives}
+      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-25}
+      - PANDOC_TIMEOUT_SECONDS=${PANDOC_TIMEOUT_SECONDS:-60}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - AUTH_USERS=${AUTH_USERS:-}
+      - AUTH_SECRET=${AUTH_SECRET:-}
+      - AUTH_COOKIE_DAYS=${AUTH_COOKIE_DAYS:-30}
+      - TZ=${TZ:-Europe/Vienna}
+    volumes:
+      - archives:/app/archives
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  archives:
+    driver: local

@@ -1,0 +1,17 @@
+.git
+.gitignore
+.gitattributes
+.env
+.env.*
+.venv
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+tests
+tmp
+AGENTS.md
+SPECS.md
+README.md
+docker-compose*.yml
+.DS_Store
